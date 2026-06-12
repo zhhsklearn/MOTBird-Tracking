@@ -1,28 +1,25 @@
-# MOTBird Tracking Release
+# MOTBird Tracking
 
-This package is a reproducibility companion for the bird multi-object tracking manuscript. It contains the evaluation configurations and scripts needed to document the Stage2 baseline, ReID+Motion variants, temporal ReID variants and same-detector association baselines reported in the paper.
+This repository contains the code and configuration files used for the bird multi-object tracking experiments reported in our manuscript. The focus is on identity-stable tracking in natural bird videos, including the Stage2 baseline, ReID+Motion model, temporal ReID setting, and same-detector association baselines.
 
-## What is included
+## Repository contents
 
-- `configs/`: model and evaluation configuration files used for the paper experiments.
-- `scripts/`: entry-point scripts for inference, detector-dump export and tracking evaluation.
-- `scripts/tools/`: paper-specific experiment runners and result summarizers.
-- `docs/EVALUATION.md`: exact evaluation protocol and command templates.
-- `docs/DATA_CARD.md`: dataset-access boundary and suggested public subset structure.
-- `LICENSE_PENDING.md`: licensing note for authors before public release.
+- `configs/`: training and evaluation configuration files used in the experiments.
+- `scripts/`: entry points for inference, tracking evaluation, detector-dump export, and threshold sweeps.
+- `scripts/tools/`: experiment wrappers and summary scripts used to prepare the paper tables and figures.
+- `docs/EVALUATION.md`: evaluation protocol and command examples.
+- `docs/DATA_CARD.md`: notes on the dataset structure and data-access limits.
+- `requirements-minimal.txt`: minimal Python package list.
 
-## What is not included
+## Data and checkpoints
 
-The original video frames, trained checkpoints and any files restricted by the source-video usage terms are not bundled here. If data redistribution is not permitted, the recommended public release is:
+The full source videos are not included in this repository because redistribution rights depend on the original video sources. Dataset splits, a small authorized sample subset, detector dumps, trained checkpoints, and prediction files can be shared separately where the source-video terms allow it.
 
-1. code and evaluation configurations,
-2. a small authorized sample subset,
-3. detector dumps and prediction files for reproducibility checks,
-4. an evaluation server or request-based access for the full benchmark.
+If you want to reproduce the paper numbers, use the same split files and configuration files listed in `docs/EVALUATION.md`. The tracking outputs should be evaluated with the same TrackEval-style protocol described there.
 
-## Minimal environment
+## Environment
 
-The project was developed with Python 3.10+ and PyTorch 2.x. The Deformable Attention operator must be compiled before full model inference.
+The experiments were run with Python 3.10 and PyTorch 2.x. The deformable attention operator needs to be compiled before full model inference.
 
 ```bash
 conda create -n motbird python=3.10
@@ -31,9 +28,33 @@ conda install pyyaml tqdm matplotlib scipy pandas
 pip install torch torchvision accelerate einops opencv-python pillow
 ```
 
-For TrackEval-style evaluation, install or vendor TrackEval according to its upstream license and documentation.
+Install TrackEval from its upstream repository or vendor it according to its license before running TrackEval metrics.
 
-## Citation placeholder
+## Example commands
 
-Add the final article citation here after acceptance.
+Run tracking inference:
+
+```bash
+python scripts/submit_and_evaluate.py \
+  --data-root ./datasets \
+  --config-path ./configs/stage3_test_reid_motion.yaml \
+  --inference-model ./checkpoints/model.pth \
+  --outputs-dir ./outputs \
+  --inference-dataset BFT \
+  --inference-split test \
+  --inference-mode submit
+```
+
+Evaluate tracking outputs:
+
+```bash
+python scripts/evaluate_tracking.py \
+  --data-root ./datasets \
+  --tracker-dir ./outputs/tracker_results \
+  --split test
+```
+
+## Citation
+
+The final citation will be added after publication.
 
