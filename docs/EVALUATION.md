@@ -53,6 +53,19 @@ python scripts/tools/run_same_detector_baselines.py
 python scripts/tools/run_trackeval_motchallenge.py
 ```
 
+Build the paper figures and downstream ecological-summary analysis after the
+Stage2, ReID+Motion and Temporal K=5 tracking outputs have been exported:
+
+```bash
+python scripts/tools/build_figures_and_downstream.py
+```
+
+The downstream analysis matches tracker outputs to ground-truth boxes with
+IoU >= 0.5 and then computes dwell-time error, path-length error, contact-network
+error and habitat-use heatmap error. These summaries are intended to show how
+tracking identity stability affects common video-derived ecological summaries;
+they are not a replacement for a separate behavioral ecology study.
+
 ## Metrics
 
 The paper reports HOTA, MOTA, IDF1, IDSW and Frag under TrackEval. Local IoU=0.5 diagnostics are used only for difficulty grouping and temporal-analysis sanity checks, and should not be mixed with TrackEval denominators.
@@ -60,4 +73,3 @@ The paper reports HOTA, MOTA, IDF1, IDSW and Frag under TrackEval. Local IoU=0.5
 ## Reproducibility note
 
 All same-detector baselines must use the same exported detector dump. This avoids attributing detector-quality differences to association logic.
-
