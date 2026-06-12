@@ -1,0 +1,56 @@
+[
+  {
+    "combo_id": "k1_gru_b050",
+    "temporal_k": 1,
+    "temporal_blend": 0.5,
+    "temporal_aggregation": "gru_attention"
+  },
+  {
+    "combo_id": "k3_gru_b050",
+    "temporal_k": 3,
+    "temporal_blend": 0.5,
+    "temporal_aggregation": "gru_attention"
+  },
+  {
+    "combo_id": "k5_gru_b050",
+    "temporal_k": 5,
+    "temporal_blend": 0.5,
+    "temporal_aggregation": "gru_attention"
+  },
+  {
+    "combo_id": "k7_gru_b050",
+    "temporal_k": 7,
+    "temporal_blend": 0.5,
+    "temporal_aggregation": "gru_attention"
+  },
+  {
+    "combo_id": "k9_gru_b050",
+    "temporal_k": 9,
+    "temporal_blend": 0.5,
+    "temporal_aggregation": "gru_attention"
+  },
+  {
+    "combo_id": "k5_gru_b025",
+    "temporal_k": 5,
+    "temporal_blend": 0.25,
+    "temporal_aggregation": "gru_attention"
+  },
+  {
+    "combo_id": "k5_gru_b075",
+    "temporal_k": 5,
+    "temporal_blend": 0.75,
+    "temporal_aggregation": "gru_attention"
+  },
+  {
+    "combo_id": "k5_mean_b050",
+    "temporal_k": 5,
+    "temporal_blend": 0.5,
+    "temporal_aggregation": "mean"
+  },
+  {
+    "combo_id": "k5_ema_b050",
+    "temporal_k": 5,
+    "temporal_blend": 0.5,
+    "temporal_aggregation": "ema"
+  }
+]

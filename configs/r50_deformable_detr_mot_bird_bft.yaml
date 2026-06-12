@@ -1,0 +1,198 @@
+SUPER_CONFIG_PATH:          # super (father) config path
+
+# Seed:
+SEED: 42
+
+# System Settings:
+# Windows MUST use NUM_WORKERS=0! spawn mode re-inits dataset per worker (188K frames)
+# num_workers>0 causes first iteration to hang 30min-1h+
+NUM_WORKERS: 0
+PREFETCH_FACTOR: 2
+PIN_MEMORY: True
+DEVICE: cuda
+
+# Data settings:
+# 1. paths:
+DATA_ROOT: f:/motbird/datasets/
+DATASETS: [BFT]
+DATASET_SPLITS: [train]
+# 2. sampling:
+SAMPLE_STEPS: [0, ]
+SAMPLE_LENGTHS: [6, ]
+SAMPLE_INTERVALS: [20, ]
+LENGTH_PER_ITERATION:   # how many frames to process per iteration, the sample length should be divisible by this number
+
+# Data augmentation settings:
+# 1. image sizes:
+AUG_RESIZE_SCALES: [384, 416, 448, 480, 512, 544, 576, 608]
+AUG_MAX_SIZE: 640
+AUG_RANDOM_RESIZE: [400, 500, 600]
+AUG_RANDOM_CROP_MIN: 384
+AUG_RANDOM_CROP_MAX: 600
+AUG_RANDOM_CROP_PROB: 0.5
+# 2. random shift:
+AUG_MAX_SHIFT_RATIO: 0.06
+# 3. bounding box overflow:
+AUG_OVERFLOW_BBOX: False
+# 4. color jitter:
+AUG_BRIGHTNESS: 0.4
+AUG_CONTRAST: 0.4
+AUG_SATURATION: 0.4
+AUG_HUE: 0.2
+AUG_COLOR_JITTER_V2: False
+# 5. for id biding:
+AUG_NUM_GROUPS: 6
+AUG_TRAJECTORY_OCCLUSION_PROB: 0.5
+AUG_TRAJECTORY_SWITCH_PROB: 0.5
+
+# Model settings:
+# MOT-bird:
+ONLY_DETR: False
+NUM_CLASSES: 1
+NUM_ID_VOCABULARY: 50
+DETR_FRAMEWORK: deformable_detr
+FEATURE_DIM: 256
+FFN_DIM_RATIO: 2
+ID_DIM: 256
+HEAD_DIM: 32
+NUM_ID_DECODER_LAYERS: 6
+ID_LOSS_WEIGHT: 5.0
+REL_PE_LENGTH: 20
+USE_AUX_LOSS: True
+USE_SHARED_AUX_HEAD: True
+USE_FOCAL_LOSS: False
+# Explicit appearance ReID branch for identity-level association:
+USE_REID_HEAD: False
+REID_DIM: 128
+REID_HIDDEN_DIM: 256
+REID_DROPOUT: 0.1
+REID_LOSS_WEIGHT: 1.0
+REID_CE_WEIGHT: 0.2
+REID_SUPCON_WEIGHT: 1.0
+REID_TEMPERATURE: 0.07
+REID_MAX_SAMPLES: 512
+USE_TEMPORAL_REID: False
+TEMPORAL_REID_K: 5
+TEMPORAL_REID_HIDDEN_DIM: 256
+TEMPORAL_REID_DROPOUT: 0.1
+TEMPORAL_REID_BLEND: 0.5
+TEMPORAL_REID_AGGREGATION: gru_attention
+# Action Classification (per-bird, using darklabel class_ids):
+USE_ACTION_CLASSIFIER: False    # Disabled: focus on tracking+det only, faster + potentially better MOT accuracy
+USE_VIDEO_ACTION_CLASSIFIER: False
+NUM_ACTION_CLASSES: 13    # DarkLabel video actions from action_classes.json
+ACTION_LOSS_WEIGHT: 2.0
+VIDEO_ACTION_LOSS_WEIGHT: 1.0
+ACTION_HIDDEN_DIM: 256
+ACTION_DROPOUT: 0.3
+# Focal Loss for class imbalance (alpha=class weights, gamma=focusing param)
+# Per-bird distribution from darklabel: Feeding:54(2%), Preening:540(20%), 
+#   Resting:1015(37.7%), Swimming:881(32.8%), Vigilance:150(5.6%), Walking:49(1.8%)
+# alpha: inverse frequency, normalized so max=1.0, then scaled
+ACTION_FOCAL_ALPHA:
+ACTION_FOCAL_GAMMA: 2.0
+# About DETR Framework:
+BACKBONE: resnet50
+DILATION: False
+DETR_NUM_QUERIES: 300
+DETR_NUM_FEATURE_LEVELS: 4
+DETR_AUX_LOSS: True
+DETR_WITH_BOX_REFINE: True
+DETR_TWO_STAGE: False
+DETR_HIDDEN_DIM: 256
+DETR_MASKS: False
+DETR_POSITION_EMBEDDING: sine
+DETR_NUM_HEADS: 8
+DETR_ENC_LAYERS: 6
+DETR_DEC_LAYERS: 6
+DETR_DIM_FEEDFORWARD: 1024
+DETR_DROPOUT: 0.0
+DETR_DEC_N_POINTS: 4
+DETR_ENC_N_POINTS: 4
+DETR_CLS_LOSS_COEF: 2.0
+DETR_BBOX_LOSS_COEF: 5.0
+DETR_GIOU_LOSS_COEF: 2.0
+DETR_FOCAL_ALPHA: 0.25
+DETR_SET_COST_CLASS: 2.0
+DETR_SET_COST_BBOX: 5.0
+DETR_SET_COST_GIOU: 2.0
+DETR_CRITERION_BATCH_LEN: 10
+
+# Training strategies:
+BATCH_SIZE: 8
+ACCUMULATE_STEPS: 1
+LR: 2.5e-4
+LR_BACKBONE_NAMES: [backbone.0]
+LR_BACKBONE_SCALE: 0.1
+LR_LINEAR_PROJ_NAMES: [reference_points, sampling_offsets]
+LR_LINEAR_PROJ_SCALE: 0.05
+LR_DICTIONARY_NAMES: [word_to_embed, embed_to_word]
+LR_DICTIONARY_SCALE: 1.0
+LR_WARMUP_EPOCHS: 1
+WEIGHT_DECAY: 0.0005
+MAX_CLIP_NORM: 0.1
+EPOCHS: 30
+SCHEDULER_MILESTONES: [10, 20, 25]
+SCHEDULER_GAMMA: 0.1
+DETR_NUM_TRAIN_FRAMES: 2
+DETR_NUM_CHECKPOINT_FRAMES: 8
+USE_DECODER_CHECKPOINT: True
+ACCUMULATE_STEPS: 1
+SEPARATE_CLIP_NORM: True
+USE_ACCELERATE_CLIP_NORM: True
+
+# Resumes and Pretrains:
+DETR_PRETRAIN: ./pretrains/r50_deformable_detr_coco_bft.pth
+DETR_DEFAULT_CLASS_IDX: 16    # COCO category id 16 is "bird"
+RESUME_MODEL:
+RESUME_OPTIMIZER: True
+RESUME_SCHEDULER: True
+RESUME_STATES: True
+ALLOW_PARTIAL_RESUME: False
+
+# Inference settings:
+INFERENCE_MODEL:            # the model path for inference
+INFERENCE_DATASET: BFT
+INFERENCE_SPLIT: test
+INFERENCE_MODE: submit    # only submit mode for blind review
+INFERENCE_GROUP: default    # group name for inference
+INFERENCE_MAX_LONGER: 1440  # max longer size for inference
+INFERENCE_DTYPE: FP32
+#ASSIGNMENT_PROTOCOL: hungarian
+ASSIGNMENT_PROTOCOL: object-max
+MISS_TOLERANCE: 20          # tolerance for missing frames
+DET_THRESH: 0.3
+NEWBORN_THRESH: 0.6
+ID_THRESH: 0.2
+AREA_THRESH: 0
+INFERENCE_ONLY_DETR:
+# Appearance-motion-memory association. Defaults are off to preserve old checkpoints/runs.
+USE_ASSOCIATION_FUSION: False
+ASSOC_USE_REID: True
+ASSOC_USE_MOTION: True
+ASSOC_USE_IOU: True
+ASSOC_USE_LOST_MEMORY: True
+ASSOC_ID_WEIGHT: 1.0
+ASSOC_REID_WEIGHT: 0.6
+ASSOC_MOTION_WEIGHT: 0.5
+ASSOC_IOU_WEIGHT: 0.2
+ASSOC_MOTION_SIGMA: 0.15
+ASSOC_LOST_THRESH: 0.45
+ASSOC_LOST_MEMORY: 40
+ASSOC_MOTION_EMA: 0.7
+
+# Outputs settings:
+OUTPUTS_DIR:                # outputs directory
+USE_WANDB: False             # use wandb or not
+EXP_OWNER: 
+EXP_PROJECT: MOT-bird
+EXP_GROUP:
+EXP_NAME:
+GIT_VERSION:
+SAVE_CHECKPOINT_PER_EPOCH: 1
+SAVE_CHECKPOINT_PER_STEPS: 500
+MAX_STEPS_PER_EPOCH:
+MULTI_LAST_CHECKPOINTS: 0
+
+# For previous version of MOT-bird checkpoints:
+USE_PREVIOUS_CHECKPOINT: False

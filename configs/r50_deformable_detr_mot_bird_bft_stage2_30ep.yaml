@@ -1,0 +1,30 @@
+SUPER_CONFIG_PATH: ./configs/r50_deformable_detr_mot_bird_bft.yaml
+
+# Continue from the trained bird checkpoint, but reset optimizer/scheduler/state
+# so stage-2 fine-tuning gets a fresh 30-epoch schedule.
+EXP_NAME: bird_mot_stage2_30ep
+EPOCHS: 30
+
+RESUME_MODEL: ./outputs/bird_mot_stage1/checkpoint_2.pth
+RESUME_OPTIMIZER: False
+RESUME_SCHEDULER: False
+RESUME_STATES: False
+
+# Fine-tune more conservatively for better bird localization.
+LR: 5.0e-5
+LR_WARMUP_EPOCHS: 1
+SCHEDULER_MILESTONES: [18, 24, 28]
+SCHEDULER_GAMMA: 0.1
+
+# Use more DETR-supervised frames per clip without changing the clip length.
+DETR_NUM_TRAIN_FRAMES: 3
+DETR_NUM_CHECKPOINT_FRAMES: 4
+
+# Reduce box-damaging augmentation during localization fine-tuning.
+AUG_RANDOM_CROP_PROB: 0.0
+AUG_MAX_SHIFT_RATIO: 0.03
+AUG_RESIZE_SCALES: [448, 480, 512, 544, 576, 608]
+AUG_RANDOM_RESIZE: [448, 512, 576]
+
+# Keep Windows-safe dataloader behavior.
+NUM_WORKERS: 0

@@ -1,0 +1,26 @@
+SUPER_CONFIG_PATH: ./configs/stage3_temporal_reid_motion.yaml
+
+EXP_NAME: motbird_stage3_temporal_reid_motion_test
+OUTPUTS_DIR: E:\motbird_runs_stage3_temporal_reid_motion_test
+
+INFERENCE_MODEL: E:/motbird_runs_stage3_temporal_reid_motion/checkpoint_7.pth
+INFERENCE_DATASET: BIRD_DARKLABEL
+INFERENCE_SPLIT: test
+INFERENCE_GROUP: temporal_reid_motion
+INFERENCE_MAX_LONGER: 1600
+INFERENCE_DTYPE: FP32
+SKIP_EXISTING_TRACKER: True
+
+USE_ASSOCIATION_FUSION: True
+ASSOC_USE_REID: True
+ASSOC_USE_MOTION: True
+ASSOC_USE_IOU: True
+ASSOC_USE_LOST_MEMORY: False
+
+DET_THRESH: 0.30
+NEWBORN_THRESH: 0.40
+ID_THRESH: 0.15
+ASSOC_REID_WEIGHT: 0.60
+ASSOC_MOTION_WEIGHT: 0.50
+ASSOC_IOU_WEIGHT: 0.20
+TEMPORAL_REID_BLEND: 0.50

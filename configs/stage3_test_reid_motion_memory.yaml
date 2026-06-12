@@ -1,0 +1,18 @@
+SUPER_CONFIG_PATH: ./configs/stage3_reid_motion_memory.yaml
+
+EXP_NAME: motbird_stage3_reid_motion_memory_test
+OUTPUTS_DIR: E:\motbird_runs_stage3_reid_motion_memory_test
+
+INFERENCE_MODEL: E:/motbird_runs_stage3_reid_motion_memory/checkpoint_7.pth
+INFERENCE_DATASET: BIRD_DARKLABEL
+INFERENCE_SPLIT: test
+INFERENCE_GROUP: full
+INFERENCE_MAX_LONGER: 1600
+INFERENCE_DTYPE: FP32
+SKIP_EXISTING_TRACKER: True
+
+USE_ASSOCIATION_FUSION: True
+ASSOC_USE_REID: True
+ASSOC_USE_MOTION: True
+ASSOC_USE_IOU: True
+ASSOC_USE_LOST_MEMORY: True

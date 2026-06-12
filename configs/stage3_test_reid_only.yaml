@@ -1,0 +1,11 @@
+SUPER_CONFIG_PATH: ./configs/stage3_test_reid_motion_memory.yaml
+
+EXP_NAME: motbird_stage3_reid_only_test
+OUTPUTS_DIR: E:\motbird_runs_stage3_ablation_reid_only_test
+INFERENCE_GROUP: reid_only
+
+USE_ASSOCIATION_FUSION: True
+ASSOC_USE_REID: True
+ASSOC_USE_MOTION: False
+ASSOC_USE_IOU: False
+ASSOC_USE_LOST_MEMORY: False
