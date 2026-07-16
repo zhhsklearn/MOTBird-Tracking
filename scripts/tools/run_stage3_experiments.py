@@ -9,13 +9,13 @@ from pathlib import Path
 
 def parse_args():
     parser = argparse.ArgumentParser("Run Stage3 training, tracking evaluation, TrackEval, and ablations.")
-    parser.add_argument("--repo-root", default="F:/motbird")
-    parser.add_argument("--dataset-root", default="D:/datasets/BIRD_DARKLABEL")
+    parser.add_argument("--repo-root", default=".")
+    parser.add_argument("--dataset-root", default="./datasets/BIRD_DARKLABEL")
     parser.add_argument("--train-config", default="./configs/stage3_reid_motion_memory.yaml")
     parser.add_argument("--test-config", default="./configs/stage3_test_reid_motion_memory.yaml")
-    parser.add_argument("--checkpoint", default="E:/motbird_runs_stage3_reid_motion_memory/checkpoint_7.pth")
-    parser.add_argument("--tracker-root", default="E:/motbird_runs_stage3_reid_motion_memory_test")
-    parser.add_argument("--eval-root", default="E:/motbird_runs_stage3_reid_motion_memory_eval")
+    parser.add_argument("--checkpoint", default="./outputs/motbird_runs_stage3_reid_motion_memory/checkpoint_7.pth")
+    parser.add_argument("--tracker-root", default="./outputs/motbird_runs_stage3_reid_motion_memory_test")
+    parser.add_argument("--eval-root", default="./outputs/motbird_runs_stage3_reid_motion_memory_eval")
     parser.add_argument("--dataset", default="BIRD_DARKLABEL")
     parser.add_argument("--split", default="test")
     parser.add_argument("--skip-train", action="store_true")
@@ -142,20 +142,20 @@ def main():
             (
                 "./configs/stage3_test_reid_only.yaml",
                 "reid_only",
-                "E:/motbird_runs_stage3_ablation_reid_only_test",
+                "./outputs/motbird_runs_stage3_ablation_reid_only_test",
                 args.checkpoint,
             ),
             (
                 "./configs/stage3_test_reid_motion.yaml",
                 "reid_motion",
-                "E:/motbird_runs_stage3_ablation_reid_motion_test",
+                "./outputs/motbird_runs_stage3_ablation_reid_motion_test",
                 args.checkpoint,
             ),
             (
                 "./configs/stage3_test_memory_only_from_stage2.yaml",
                 "motion_memory_no_reid",
-                "E:/motbird_runs_stage2_memory_ablation_test",
-                "E:/motbird_runs_stage2_12ep_704_rerun/checkpoint_11.pth",
+                "./outputs/motbird_runs_stage2_memory_ablation_test",
+                "./outputs/motbird_runs_stage2_12ep_704_rerun/checkpoint_11.pth",
             ),
         ]
         for config_path, group, tracker_root, checkpoint in ablations:

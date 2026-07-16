@@ -1,0 +1,15 @@
+SUPER_CONFIG_PATH: ./configs/stage3_temporal_test_reid_motion.yaml
+
+EXP_NAME: motbird_stage3_temporal_reid_motion_val
+OUTPUTS_DIR: ./outputs/motbird_runs_stage3_temporal_reid_motion_val
+
+INFERENCE_SPLIT: val_no_unreadable
+INFERENCE_GROUP: temporal_reid_motion_val
+
+DET_THRESH: 0.30
+NEWBORN_THRESH: 0.40
+ID_THRESH: 0.15
+ASSOC_REID_WEIGHT: 0.60
+ASSOC_MOTION_WEIGHT: 0.50
+ASSOC_IOU_WEIGHT: 0.20
+TEMPORAL_REID_BLEND: 0.50

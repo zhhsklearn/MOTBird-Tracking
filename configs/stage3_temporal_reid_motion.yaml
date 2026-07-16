@@ -1,9 +1,9 @@
 SUPER_CONFIG_PATH: ./configs/stage2_val_12ep_rerun.yaml
 
 EXP_NAME: motbird_stage3_temporal_reid_motion
-OUTPUTS_DIR: E:\motbird_runs_stage3_temporal_reid_motion
+OUTPUTS_DIR: ./outputs/motbird_runs_stage3_temporal_reid_motion
 
-RESUME_MODEL: E:/motbird_runs_stage2_12ep_704_rerun/checkpoint_11.pth
+RESUME_MODEL: ./outputs/motbird_runs_stage2_12ep_704_rerun/checkpoint_11.pth
 RESUME_OPTIMIZER: False
 RESUME_SCHEDULER: False
 RESUME_STATES: False

@@ -13,7 +13,7 @@ DEVICE: cuda
 
 # Data settings:
 # 1. paths:
-DATA_ROOT: f:/motbird/datasets/
+DATA_ROOT: ./datasets/
 DATASETS: [BFT]
 DATASET_SPLITS: [train]
 # 2. sampling:

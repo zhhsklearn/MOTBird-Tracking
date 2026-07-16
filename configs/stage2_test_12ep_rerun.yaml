@@ -1,0 +1,23 @@
+SUPER_CONFIG_PATH: ./configs/r50_deformable_detr_mot_bird_bft.yaml
+
+EXP_NAME: motbird_stage2_12ep_704_rerun_test
+OUTPUTS_DIR: ./outputs/motbird_runs_stage2_12ep_704_rerun_test
+
+DATA_ROOT: ./datasets/
+DATASETS: [BIRD_DARKLABEL]
+DATASET_SPLITS: ['train_stage2']
+
+USE_ACTION_CLASSIFIER: False
+
+INFERENCE_MODEL: ./outputs/motbird_runs_stage2_12ep_704_rerun/checkpoint_11.pth
+INFERENCE_DATASET: BIRD_DARKLABEL
+INFERENCE_SPLIT: test
+INFERENCE_GROUP: default
+INFERENCE_MAX_LONGER: 1600
+INFERENCE_DTYPE: FP32
+SKIP_EXISTING_TRACKER: True
+
+DET_THRESH: 0.25
+NEWBORN_THRESH: 0.4
+ID_THRESH: 0.2
+AREA_THRESH: 0

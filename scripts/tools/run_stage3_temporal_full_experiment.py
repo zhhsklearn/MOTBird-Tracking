@@ -8,13 +8,13 @@ from pathlib import Path
 
 def parse_args():
     parser = argparse.ArgumentParser("Run full Stage3+Temporal training, validation selection, and optional test.")
-    parser.add_argument("--repo-root", default="F:/motbird")
+    parser.add_argument("--repo-root", default=".")
     parser.add_argument("--train-config", default="./configs/stage3_temporal_reid_motion.yaml")
     parser.add_argument("--val-config", default="./configs/stage3_temporal_val_reid_motion.yaml")
-    parser.add_argument("--train-output-dir", default="E:/motbird_runs_stage3_temporal_reid_motion")
-    parser.add_argument("--val-output-root", default="E:/motbird_runs_stage3_temporal_val_selection")
-    parser.add_argument("--test-output-root", default="E:/motbird_runs_stage3_temporal_test_bestval")
-    parser.add_argument("--dataset-root", default="D:/datasets/BIRD_DARKLABEL")
+    parser.add_argument("--train-output-dir", default="./outputs/motbird_runs_stage3_temporal_reid_motion")
+    parser.add_argument("--val-output-root", default="./outputs/motbird_runs_stage3_temporal_val_selection")
+    parser.add_argument("--test-output-root", default="./outputs/motbird_runs_stage3_temporal_test_bestval")
+    parser.add_argument("--dataset-root", default="./datasets/BIRD_DARKLABEL")
     parser.add_argument("--checkpoints", nargs="+", type=int, default=[7])
     parser.add_argument("--det-thresh", type=float, default=0.30)
     parser.add_argument("--newborn-thresh", type=float, default=0.40)

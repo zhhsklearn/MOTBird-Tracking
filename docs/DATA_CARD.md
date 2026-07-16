@@ -1,4 +1,4 @@
-# Dataset Access and Public Subset Plan
+# Dataset Card and Access Status
 
 ## Dataset summary
 
@@ -9,15 +9,15 @@ The manuscript describes a natural-scene bird MOT dataset with:
 - 892,057 annotated boxes,
 - 5095 trajectories.
 
-The TrackEval test protocol uses 184,543 valid GT detections after MOTChallenge-style conversion.
+The dataset represents 6.16 hours of video. The TrackEval test protocol uses 184,543 valid GT detections after MOTChallenge-style conversion.
 
-## Recommended public-release levels
+The videos were supplied by Huai'an Zoo in Huai'an, Jiangsu, China, with authorization for the research. The exact capture period must be confirmed against the zoo's source records before archival publication; file-system and embedded media timestamps are not treated as reliable capture dates.
 
-### Level 1: Fully public code
+## Current release level
 
-Release source code, configuration files, evaluation scripts and result tables. This is the minimum needed for reviewer inspection.
+The public repository currently releases code, configurations, evaluation scripts, and aggregate result tables. It does not redistribute zoo video or annotations.
 
-### Level 2: Authorized sample subset
+## Planned authorized sample subset
 
 Release a small sample with the same structure as the full benchmark:
 
@@ -33,7 +33,7 @@ BFT_sample/
 
 The sample should include diverse cases such as dense interaction, occlusion, resting groups and feeding scenes.
 
-### Level 3: Full benchmark or evaluation server
+## Full benchmark or evaluation server
 
 If source-video restrictions prevent public download, provide one of the following:
 
@@ -60,7 +60,15 @@ Use MOTChallenge-style rows:
 frame,id,x,y,width,height,confidence,class,visibility
 ```
 
+All currently converted annotations have confidence, class, and visibility values equal to 1. Therefore, a true manually annotated occlusion rate cannot be derived from the released MOT columns.
+
+## Split and conversion audit
+
+- The training, validation, and test lists contain no repeated sequence names.
+- The current metadata proves sequence-level separation only. Camera, recording-session, and source-long-video group identifiers were not preserved, so isolation at those levels cannot be claimed.
+- `train_stage2` and `val` were stratified by behavior class with random seed 42. The original train/test split was random at the sequence level.
+- The test annotations contain 184,846 raw rows. TrackEval conversion removes 303 repeated `(frame, track_id)` rows, leaving 184,543 rows. No size, visibility, or class filter is responsible for these removals.
+
 ## Ethics and privacy
 
-The dataset should include a short statement that videos were collected or reused under non-invasive conditions, with no animal capture, handling or experimental manipulation. Any location-sensitive or source-restricted video material should be excluded from the public subset.
-
+The videos document routine zoo-housed bird behavior. The tracking study did not involve capture, handling, or experimental manipulation. Any future public subset must be approved separately by the zoo and screened for location-sensitive or restricted material.

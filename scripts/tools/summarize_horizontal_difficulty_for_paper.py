@@ -2,8 +2,8 @@ import csv
 from pathlib import Path
 
 
-SOURCE = Path("E:/motbird_same_detector_baselines/eval/horizontal_difficulty_summary.csv")
-OUT = Path("F:/motbird/paper_draft/horizontal_difficulty_comparison.md")
+SOURCE = Path("./outputs/motbird_same_detector_baselines/eval/horizontal_difficulty_summary.csv")
+OUT = Path("./paper_draft/horizontal_difficulty_comparison.md")
 
 
 ORDER = [

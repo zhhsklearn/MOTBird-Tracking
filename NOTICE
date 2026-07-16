@@ -1,0 +1,13 @@
+MOTBird Tracking
+Copyright 2026 MOTBird contributors
+
+This software is derived from and includes modified portions of:
+
+Multiple Object Tracking as ID Prediction (MOTIP)
+Copyright the MOTIP authors and contributors
+https://github.com/MCG-NJU/MOTIP
+Licensed under the Apache License, Version 2.0.
+
+The model implementation also builds on work attributed by MOTIP to
+Deformable DETR, MOTR, and TrackEval. Third-party components retain their
+respective copyright notices and license terms.

@@ -12,7 +12,7 @@ from scipy.optimize import linear_sum_assignment
 
 def parse_args():
     parser = argparse.ArgumentParser("Evaluate MOT tracking metrics, including MOTA, IDF1, and HOTA.")
-    parser.add_argument("--dataset-root", required=True, help="Dataset root, e.g. D:/datasets/BIRD_DARKLABEL")
+    parser.add_argument("--dataset-root", required=True, help="Dataset root, e.g. ./datasets/BIRD_DARKLABEL")
     parser.add_argument("--split", default="val")
     parser.add_argument("--tracker-dir", required=True, help="Directory containing per-sequence tracker txt outputs")
     parser.add_argument("--output-dir", required=True, help="Directory to save tracking metrics")

@@ -1,0 +1,10 @@
+SUPER_CONFIG_PATH: ./configs/stage3_temporal_reid_motion.yaml
+
+EXP_NAME: motbird_stage3_temporal_reid_motion_smoke
+OUTPUTS_DIR: ./outputs/motbird_runs_stage3_temporal_reid_motion_smoke
+
+EPOCHS: 1
+MAX_STEPS_PER_EPOCH: 1
+SAVE_CHECKPOINT_PER_EPOCH: 1
+SAVE_CHECKPOINT_PER_STEPS: 0
+AUTO_EVAL_AFTER_TRAIN: False

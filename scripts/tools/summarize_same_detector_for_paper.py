@@ -3,11 +3,11 @@ import json
 from pathlib import Path
 
 
-BASE_ROOT = Path("E:/motbird_same_detector_baselines")
-LOW010_ROOT = Path("E:/motbird_same_detector_baselines_low010_nofeat")
-OFFICIAL_ROOT = Path("E:/motbird_same_detector_official_baselines")
-STAGE3_EVAL_DIR = Path("E:/motbird_runs_stage3_reid_motion_memory_eval")
-OUT_DIR = Path("F:/motbird/paper_draft")
+BASE_ROOT = Path("./outputs/motbird_same_detector_baselines")
+LOW010_ROOT = Path("./outputs/motbird_same_detector_baselines_low010_nofeat")
+OFFICIAL_ROOT = Path("./outputs/motbird_same_detector_official_baselines")
+STAGE3_EVAL_DIR = Path("./outputs/motbird_runs_stage3_reid_motion_memory_eval")
+OUT_DIR = Path("./paper_draft")
 
 
 METHOD_NAMES = {

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 
-ROOT = Path("E:/motbird_runs_stage3_reid_motion_memory_eval")
+ROOT = Path("./outputs/motbird_runs_stage3_reid_motion_memory_eval")
 PROFILE_DIR = ROOT / "runtime_profiles"
 
 

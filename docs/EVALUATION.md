@@ -6,7 +6,7 @@ The paper reports three main identity-stability settings:
 
 - `Stage2 baseline`: detector/tracker baseline without explicit ReID and motion fusion.
 - `ReID+Motion`: explicit 128-D ReID embedding plus short-term motion and IoU association cues.
-- `Temporal K=5`: temporal ReID prototype using the selected short-window configuration.
+- `Temporal GRU K=5, beta=0.50`: selected short-window temporal ReID configuration.
 
 ## Core configuration files
 
@@ -25,12 +25,12 @@ The paper reports three main identity-stability settings:
 Run model inference and export MOTChallenge-style results:
 
 ```bash
-python scripts/submit_and_evaluate.py \
+python submit_and_evaluate.py \
   --data-root ./datasets \
   --config-path ./configs/stage3_test_reid_motion.yaml \
   --inference-model ./checkpoints/model.pth \
   --outputs-dir ./outputs \
-  --inference-dataset BFT \
+  --inference-dataset BIRD_DARKLABEL \
   --inference-split test \
   --inference-mode submit
 ```
@@ -38,8 +38,8 @@ python scripts/submit_and_evaluate.py \
 Evaluate existing tracking outputs:
 
 ```bash
-python scripts/evaluate_tracking.py \
-  --data-root ./datasets \
+python evaluate_tracking.py \
+  --dataset-root ./datasets/BIRD_DARKLABEL \
   --tracker-dir ./outputs/tracker_results \
   --split test
 ```
@@ -47,17 +47,17 @@ python scripts/evaluate_tracking.py \
 Run paper experiment wrappers where the full repository layout is available:
 
 ```bash
-python scripts/tools/run_stage3_experiments.py
-python scripts/tools/run_stage3_temporal_full_experiment.py
-python scripts/tools/run_same_detector_baselines.py
-python scripts/tools/run_trackeval_motchallenge.py
+python tools/run_stage3_experiments.py
+python tools/run_stage3_temporal_full_experiment.py
+python tools/run_same_detector_baselines.py
+python tools/run_trackeval_motchallenge.py
 ```
 
 Build the paper figures and downstream ecological-summary analysis after the
 Stage2, ReID+Motion and Temporal K=5 tracking outputs have been exported:
 
 ```bash
-python scripts/tools/build_figures_and_downstream.py
+python tools/build_runtime_and_analysis.py
 ```
 
 The downstream analysis matches tracker outputs to ground-truth boxes with
@@ -73,3 +73,7 @@ The paper reports HOTA, MOTA, IDF1, IDSW and Frag under TrackEval. Local IoU=0.5
 ## Reproducibility note
 
 All same-detector baselines must use the same exported detector dump. This avoids attributing detector-quality differences to association logic.
+
+The official BoT-SORT wrapper exposes two explicit settings: `official_botsort` uses no appearance model; `official_botsort_reid` uses the aligned 256-D query features from the same detector dump. Neither setting replaces the MOTBird detector.
+
+For uncertainty estimates, run `tools/bootstrap_trackeval_sequences.py` on each method's TrackEval `pedestrian_detailed.csv`. The script resamples complete sequences with replacement and recomputes aggregate HOTA, MOTA, IDF1, IDSW, and Frag using paired draws.

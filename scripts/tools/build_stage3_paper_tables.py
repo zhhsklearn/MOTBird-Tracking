@@ -21,9 +21,9 @@ from tools.run_stage3_experiments import read_trackeval_summary
 
 def parse_args():
     parser = argparse.ArgumentParser("Build paper-ready Stage2/Stage3 summary and difficulty tables.")
-    parser.add_argument("--dataset-root", default="D:/datasets/BIRD_DARKLABEL")
+    parser.add_argument("--dataset-root", default="./datasets/BIRD_DARKLABEL")
     parser.add_argument("--split", default="test")
-    parser.add_argument("--output-dir", default="E:/motbird_runs_stage3_reid_motion_memory_eval")
+    parser.add_argument("--output-dir", default="./outputs/motbird_runs_stage3_reid_motion_memory_eval")
     return parser.parse_args()
 
 
@@ -37,37 +37,37 @@ def tracker_specs():
         {
             "group": "stage2_baseline",
             "paper_name": "Stage2 baseline",
-            "tracker_dir": Path("E:/motbird_runs_stage2_12ep_704_rerun_test/submit/default/BIRD_DARKLABEL/test/checkpoint_11/tracker"),
-            "local_summary": Path("E:/motbird_runs_stage2_12ep_704_rerun_test/eval/BIRD_DARKLABEL/test/checkpoint_11/stage2_test_eval_summary.json"),
-            "trackeval_dir": Path("E:/motbird_runs_stage2_12ep_704_rerun_test/eval/BIRD_DARKLABEL/test/checkpoint_11/trackeval"),
+            "tracker_dir": Path("./outputs/motbird_runs_stage2_12ep_704_rerun_test/submit/default/BIRD_DARKLABEL/test/checkpoint_11/tracker"),
+            "local_summary": Path("./outputs/motbird_runs_stage2_12ep_704_rerun_test/eval/BIRD_DARKLABEL/test/checkpoint_11/stage2_test_eval_summary.json"),
+            "trackeval_dir": Path("./outputs/motbird_runs_stage2_12ep_704_rerun_test/eval/BIRD_DARKLABEL/test/checkpoint_11/trackeval"),
         },
         {
             "group": "reid_only",
             "paper_name": "ReID only",
-            "tracker_dir": Path("E:/motbird_runs_stage3_ablation_reid_only_test/submit/reid_only/BIRD_DARKLABEL/test/checkpoint_7/tracker"),
-            "local_summary": Path("E:/motbird_runs_stage3_reid_motion_memory_eval/reid_only/local/tracking_summary.json"),
-            "trackeval_dir": Path("E:/motbird_runs_stage3_reid_motion_memory_eval/reid_only/trackeval"),
+            "tracker_dir": Path("./outputs/motbird_runs_stage3_ablation_reid_only_test/submit/reid_only/BIRD_DARKLABEL/test/checkpoint_7/tracker"),
+            "local_summary": Path("./outputs/motbird_runs_stage3_reid_motion_memory_eval/reid_only/local/tracking_summary.json"),
+            "trackeval_dir": Path("./outputs/motbird_runs_stage3_reid_motion_memory_eval/reid_only/trackeval"),
         },
         {
             "group": "reid_motion",
             "paper_name": "ReID + Motion",
-            "tracker_dir": Path("E:/motbird_runs_stage3_ablation_reid_motion_test/submit/reid_motion/BIRD_DARKLABEL/test/checkpoint_7/tracker"),
-            "local_summary": Path("E:/motbird_runs_stage3_reid_motion_memory_eval/reid_motion/local/tracking_summary.json"),
-            "trackeval_dir": Path("E:/motbird_runs_stage3_reid_motion_memory_eval/reid_motion/trackeval"),
+            "tracker_dir": Path("./outputs/motbird_runs_stage3_ablation_reid_motion_test/submit/reid_motion/BIRD_DARKLABEL/test/checkpoint_7/tracker"),
+            "local_summary": Path("./outputs/motbird_runs_stage3_reid_motion_memory_eval/reid_motion/local/tracking_summary.json"),
+            "trackeval_dir": Path("./outputs/motbird_runs_stage3_reid_motion_memory_eval/reid_motion/trackeval"),
         },
         {
             "group": "motion_memory_no_reid",
             "paper_name": "Motion + Memory no ReID",
-            "tracker_dir": Path("E:/motbird_runs_stage2_memory_ablation_test/submit/motion_memory_no_reid/BIRD_DARKLABEL/test/checkpoint_11/tracker"),
-            "local_summary": Path("E:/motbird_runs_stage3_reid_motion_memory_eval/motion_memory_no_reid/local/tracking_summary.json"),
-            "trackeval_dir": Path("E:/motbird_runs_stage3_reid_motion_memory_eval/motion_memory_no_reid/trackeval"),
+            "tracker_dir": Path("./outputs/motbird_runs_stage2_memory_ablation_test/submit/motion_memory_no_reid/BIRD_DARKLABEL/test/checkpoint_11/tracker"),
+            "local_summary": Path("./outputs/motbird_runs_stage3_reid_motion_memory_eval/motion_memory_no_reid/local/tracking_summary.json"),
+            "trackeval_dir": Path("./outputs/motbird_runs_stage3_reid_motion_memory_eval/motion_memory_no_reid/trackeval"),
         },
         {
             "group": "full",
             "paper_name": "Full",
-            "tracker_dir": Path("E:/motbird_runs_stage3_reid_motion_memory_test/submit/full/BIRD_DARKLABEL/test/checkpoint_7/tracker"),
-            "local_summary": Path("E:/motbird_runs_stage3_reid_motion_memory_eval/full/local/tracking_summary.json"),
-            "trackeval_dir": Path("E:/motbird_runs_stage3_reid_motion_memory_eval/full/trackeval"),
+            "tracker_dir": Path("./outputs/motbird_runs_stage3_reid_motion_memory_test/submit/full/BIRD_DARKLABEL/test/checkpoint_7/tracker"),
+            "local_summary": Path("./outputs/motbird_runs_stage3_reid_motion_memory_eval/full/local/tracking_summary.json"),
+            "trackeval_dir": Path("./outputs/motbird_runs_stage3_reid_motion_memory_eval/full/trackeval"),
         },
     ]
 

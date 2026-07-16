@@ -1,7 +1,7 @@
 SUPER_CONFIG_PATH: ./configs/stage3_test_reid_motion_memory.yaml
 
 EXP_NAME: motbird_stage3_reid_motion_test
-OUTPUTS_DIR: E:\motbird_runs_stage3_ablation_reid_motion_test
+OUTPUTS_DIR: ./outputs/motbird_runs_stage3_ablation_reid_motion_test
 INFERENCE_GROUP: reid_motion
 
 USE_ASSOCIATION_FUSION: True

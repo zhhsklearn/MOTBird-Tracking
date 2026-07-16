@@ -1,7 +1,7 @@
 SUPER_CONFIG_PATH: ./configs/stage2_test_12ep_rerun.yaml
 
 EXP_NAME: motbird_stage2_memory_ablation_test
-OUTPUTS_DIR: E:\motbird_runs_stage2_memory_ablation_test
+OUTPUTS_DIR: ./outputs/motbird_runs_stage2_memory_ablation_test
 INFERENCE_GROUP: motion_memory_no_reid
 
 USE_ASSOCIATION_FUSION: True

@@ -1,9 +1,9 @@
 SUPER_CONFIG_PATH: ./configs/stage3_temporal_reid_motion.yaml
 
 EXP_NAME: motbird_stage3_temporal_reid_motion_test
-OUTPUTS_DIR: E:\motbird_runs_stage3_temporal_reid_motion_test
+OUTPUTS_DIR: ./outputs/motbird_runs_stage3_temporal_reid_motion_test
 
-INFERENCE_MODEL: E:/motbird_runs_stage3_temporal_reid_motion/checkpoint_7.pth
+INFERENCE_MODEL: ./outputs/motbird_runs_stage3_temporal_reid_motion/checkpoint_7.pth
 INFERENCE_DATASET: BIRD_DARKLABEL
 INFERENCE_SPLIT: test
 INFERENCE_GROUP: temporal_reid_motion

@@ -16,15 +16,15 @@ def parse_args():
     parser = argparse.ArgumentParser(
         "Run official OC-SORT / BoT-SORT tracker code on the shared MOTBird detector dump."
     )
-    parser.add_argument("--dump-dir", default="E:/motbird_same_detector_baselines/detection_dump")
-    parser.add_argument("--output-root", default="E:/motbird_same_detector_official_baselines")
-    parser.add_argument("--dataset-root", default="D:/datasets/BIRD_DARKLABEL")
+    parser.add_argument("--dump-dir", default="./outputs/motbird_same_detector_baselines/detection_dump")
+    parser.add_argument("--output-root", default="./outputs/motbird_same_detector_official_baselines")
+    parser.add_argument("--dataset-root", default="./datasets/BIRD_DARKLABEL")
     parser.add_argument("--split", default="test")
     parser.add_argument(
         "--methods",
         nargs="+",
         default=["official_ocsort", "official_botsort"],
-        choices=["official_ocsort", "official_botsort"],
+        choices=["official_ocsort", "official_botsort", "official_botsort_reid"],
     )
     parser.add_argument("--ocsort-root", default="third_party/OC_SORT")
     parser.add_argument("--botsort-root", default="third_party/BoT-SORT")
@@ -99,10 +99,10 @@ def install_fastreid_stub():
 
     class FastReIDInterface:
         def __init__(self, *args, **kwargs):
-            raise RuntimeError(
-                "FastReID is not initialized in this same-detector official BoT-SORT run. "
-                "Train/provide bird ReID weights before enabling with_reid."
-            )
+            pass
+
+        def inference(self, *args, **kwargs):
+            raise RuntimeError("No FastReID model is configured for this same-detector run")
 
     interface_mod.FastReIDInterface = FastReIDInterface
     sys.modules.setdefault("fast_reid", fast_reid_pkg)
@@ -137,8 +137,9 @@ def xyxy_to_xywh(box):
 def load_sequence_dump(path: Path):
     with np.load(path, allow_pickle=False) as data:
         detections = data["detections"].astype(np.float32)
+        features = data["features"].astype(np.float32)
         image_hw = data["image_hw"].astype(np.int64)
-    return detections, image_hw
+    return detections, features, image_hw
 
 
 def frame_detections(detections: np.ndarray, frame_id: int):
@@ -151,6 +152,23 @@ def frame_detections(detections: np.ndarray, frame_id: int):
     boxes = xywh_to_xyxy(rows[:, 1:5])
     scores = rows[:, 5:6].astype(np.float32)
     return np.concatenate([boxes, scores], axis=1).astype(np.float32)
+
+
+def frame_detections_and_features(
+        detections: np.ndarray,
+        features: np.ndarray,
+        frame_id: int,
+):
+    if len(detections) == 0:
+        return np.empty((0, 5), dtype=np.float32), np.empty((0, features.shape[1]), dtype=np.float32)
+    mask = detections[:, 0].astype(np.int64) == frame_id
+    rows = detections[mask]
+    frame_features = features[mask]
+    if len(rows) == 0:
+        return np.empty((0, 5), dtype=np.float32), np.empty((0, features.shape[1]), dtype=np.float32)
+    boxes = xywh_to_xyxy(rows[:, 1:5])
+    scores = rows[:, 5:6].astype(np.float32)
+    return np.concatenate([boxes, scores], axis=1).astype(np.float32), frame_features
 
 
 def sequence_image_paths(dataset_root: Path, split: str, sequence_name: str) -> list[Path]:
@@ -205,9 +223,11 @@ def run_ocsort_sequence(detections: np.ndarray, image_hw: np.ndarray, args) -> l
 
 def run_botsort_sequence(
         detections: np.ndarray,
+        features: np.ndarray,
         image_hw: np.ndarray,
         image_paths: list[Path],
         args,
+        with_reid: bool = False,
 ) -> list[tuple]:
     BoTSORT = import_botsort(Path(args.botsort_root))
     new_track_thresh = args.botsort_new_track_thresh
@@ -221,7 +241,7 @@ def run_botsort_sequence(
         match_thresh=args.botsort_match_thresh,
         proximity_thresh=args.botsort_proximity_thresh,
         appearance_thresh=args.botsort_appearance_thresh,
-        with_reid=False,
+        with_reid=with_reid,
         fast_reid_config="",
         fast_reid_weights="",
         device="cpu",
@@ -231,6 +251,23 @@ def run_botsort_sequence(
         mot20=False,
     )
     tracker = BoTSORT(tracker_args, frame_rate=args.frame_rate)
+
+    class PrecomputedEncoder:
+        def __init__(self):
+            self.current_features = None
+
+        def inference(self, img, dets):
+            if self.current_features is None or len(self.current_features) != len(dets):
+                raise RuntimeError(
+                    f"Precomputed feature count mismatch: features={0 if self.current_features is None else len(self.current_features)} "
+                    f"detections={len(dets)}"
+                )
+            return self.current_features
+
+    if with_reid:
+        if features.ndim != 2 or features.shape[0] != detections.shape[0] or features.shape[1] == 0:
+            raise ValueError("The detector dump does not contain aligned appearance features")
+        tracker.encoder = PrecomputedEncoder()
     max_frame = int(detections[:, 0].max()) if len(detections) else 0
     image_shape = (int(image_hw[0]), int(image_hw[1]), 3)
     blank_frame = np.zeros(image_shape, dtype=np.uint8)
@@ -243,7 +280,10 @@ def run_botsort_sequence(
         cv2 = _cv2
 
     for frame_id in range(1, max_frame + 1):
-        dets = frame_detections(detections, frame_id)
+        dets, frame_features = frame_detections_and_features(detections, features, frame_id)
+        if with_reid:
+            high_mask = (dets[:, 4] > args.low_score_thresh) & (dets[:, 4] > args.score_thresh)
+            tracker.encoder.current_features = frame_features[high_mask]
         if args.botsort_cmc_method == "none" or frame_id - 1 >= len(image_paths):
             image = blank_frame
         else:
@@ -343,19 +383,21 @@ def run_method(method: str, dump_paths: list[Path], args) -> dict:
             reused_sequences += 1
             with open(output_path, "r", encoding="utf-8", errors="ignore") as f:
                 output_count = sum(1 for line in f if line.strip())
-            detections, image_hw = load_sequence_dump(dump_path)
+            detections, features, image_hw = load_sequence_dump(dump_path)
         else:
             generated_sequences += 1
-            detections, image_hw = load_sequence_dump(dump_path)
+            detections, features, image_hw = load_sequence_dump(dump_path)
             if method == "official_ocsort":
                 rows = run_ocsort_sequence(detections=detections, image_hw=image_hw, args=args)
-            elif method == "official_botsort":
+            elif method in {"official_botsort", "official_botsort_reid"}:
                 images = sequence_image_paths(dataset_root, args.split, dump_path.stem)
                 rows = run_botsort_sequence(
                     detections=detections,
+                    features=features,
                     image_hw=image_hw,
                     image_paths=images,
                     args=args,
+                    with_reid=method == "official_botsort_reid",
                 )
             else:
                 raise ValueError(method)
@@ -410,6 +452,10 @@ def run_method(method: str, dump_paths: list[Path], args) -> dict:
             "official_botsort": (
                 "Official BoT-SORT tracker class run on MOTBird detector dump with with_reid=False. "
                 "No bird-trained FastReID weights are used."
+            ),
+            "official_botsort_reid": (
+                "Official BoT-SORT association run on the same MOTBird detector boxes and their aligned "
+                "256-D query features; no external detector or FastReID model is used."
             ),
         },
         "sequences": sequences,

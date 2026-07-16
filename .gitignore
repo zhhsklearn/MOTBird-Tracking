@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+outputs/
+checkpoints/
+datasets/
+detector_dump/
+baseline_outputs/

@@ -11,7 +11,7 @@ from trackeval.metrics import CLEAR, HOTA, Identity
 
 def parse_args():
     parser = argparse.ArgumentParser("Run official TrackEval MOTChallenge metrics on BIRD_DARKLABEL MOT txt files.")
-    parser.add_argument("--dataset-root", required=True, help="Dataset root, e.g. D:/datasets/BIRD_DARKLABEL")
+    parser.add_argument("--dataset-root", required=True, help="Dataset root, e.g. ./datasets/BIRD_DARKLABEL")
     parser.add_argument("--split", default="test")
     parser.add_argument("--tracker-dir", required=True, help="Directory with per-sequence tracker txt files")
     parser.add_argument("--output-dir", required=True)
